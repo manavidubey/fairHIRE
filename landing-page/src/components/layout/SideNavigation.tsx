@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
     Building2, Users, Network, ShieldCheck,
-    BarChart4, BrainCircuit, Activity, LineChart
+    BarChart4, BrainCircuit, Activity, LineChart,
+    LogIn
 } from "lucide-react";
 import { Logo } from "./Logo";
 
@@ -57,9 +58,9 @@ export function SideNavigation() {
     };
 
     return (
-        <nav className="fixed left-0 top-0 h-screen w-20 flex flex-col items-center border-r border-border bg-background/80 backdrop-blur-md z-40">
-            <div className="py-8 w-full flex justify-center px-2">
-                <Logo size={18} />
+        <nav className="fixed left-0 top-0 h-screen w-20 flex flex-col items-center border-r border-white/10 bg-black/40 backdrop-blur-3xl z-40 transition-all duration-500 hover:w-[5.5rem]">
+            <div className="py-10 w-full flex justify-center px-2">
+                <Logo size={22} className="transition-transform duration-500 hover:rotate-12" />
             </div>
 
             <div className="flex flex-col gap-8 w-full items-center mt-12">
@@ -76,26 +77,49 @@ export function SideNavigation() {
                         >
                             <div
                                 className={cn(
-                                    "absolute left-0 w-1 rounded-r-md transition-all duration-300 ease-out",
-                                    isActive ? "bg-brand-teal h-8 opacity-100 shadow-[0_0_12px_rgba(45,212,191,0.6)]" : "bg-transparent h-4 opacity-0"
-                                )}
-                            />
-                            <Icon
-                                className={cn(
-                                    "w-5 h-5 transition-all duration-300 ease-out",
+                                    "absolute left-0 w-1 rounded-full transition-all duration-500 ease-in-out",
                                     isActive
-                                        ? "text-foreground scale-110"
-                                        : "text-muted hover:text-foreground/80 hover:scale-105"
+                                        ? "bg-gradient-to-b from-brand-teal to-brand-moss h-10 opacity-100 shadow-[2px_0_15px_rgba(45,212,191,0.4)]"
+                                        : "bg-transparent h-0 opacity-0"
                                 )}
                             />
+                            <div className={cn(
+                                "p-3 rounded-2xl transition-all duration-500 ease-out",
+                                isActive ? "bg-white/5 shadow-inner" : "group-hover:bg-white/[0.03]"
+                            )}>
+                                <Icon
+                                    className={cn(
+                                        "w-5 h-5 transition-all duration-500 ease-out",
+                                        isActive
+                                            ? "text-white brightness-125 scale-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]"
+                                            : "text-white/40 group-hover:text-white/80 group-hover:scale-110"
+                                    )}
+                                    strokeWidth={isActive ? 2.5 : 1.5}
+                                />
+                            </div>
 
                             {/* Tooltip */}
-                            <div className="absolute left-14 px-3 py-1.5 rounded-md bg-foreground text-background text-xs font-medium opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap z-50">
+                            <div className="absolute left-16 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-xl border border-white/10 text-white text-[11px] font-display font-semibold tracking-wider uppercase opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 pointer-events-none whitespace-nowrap z-50 shadow-2xl">
                                 {item.label}
                             </div>
                         </button>
                     );
                 })}
+            </div>
+
+            <div className="mt-auto pb-8">
+                <a
+                    href="/login"
+                    className="relative group flex items-center justify-center outline-none text-white/40 hover:text-white transition-all duration-500"
+                    aria-label="Login"
+                >
+                    <div className="p-3 rounded-2xl hover:bg-white/5 transition-colors duration-500">
+                        <LogIn className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                    <div className="absolute left-16 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-xl border border-white/10 text-white text-[11px] font-display font-semibold tracking-wider uppercase opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 pointer-events-none whitespace-nowrap z-50 shadow-2xl">
+                        Gateway
+                    </div>
+                </a>
             </div>
         </nav>
     );

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ArrowRight, Sparkles, ShieldCheck, Users, UserCheck, BarChart2 } from "lucide-react";
+import { ArrowRight, Sparkles, ShieldCheck, Users, UserCheck, BarChart2, LogIn } from "lucide-react";
 
 export function Hero() {
     const containerRef = useRef<HTMLElement>(null);
@@ -22,6 +22,12 @@ export function Hero() {
                 ".hero-visual",
                 { y: 80, opacity: 0, rotateX: 10 },
                 { y: 0, opacity: 1, rotateX: 0, duration: 1.2, ease: "power3.out", delay: 0.6 }
+            );
+
+            gsap.fromTo(
+                ".login-btn-unique",
+                { y: -20, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 1 }
             );
 
             // Abstract background parallax
@@ -59,6 +65,20 @@ export function Hero() {
             ref={containerRef}
             className="relative min-h-screen w-full flex items-center justify-center pt-20 overflow-hidden"
         >
+            {/* Unique Top Right Login Button */}
+            <div className="login-btn-unique absolute top-8 right-8 z-50">
+                <a
+                    href="/login"
+                    className="flex items-center gap-3 px-6 py-2.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-xl group hover:bg-white/10 transition-all duration-500 hover:border-brand-teal/50 hover:shadow-[0_0_20px_rgba(45,212,191,0.15)] overflow-hidden relative"
+                >
+                    <div className="absolute inset-0 bg-gradient-to-r from-brand-teal/10 via-brand-moss/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                    <span className="text-sm font-display font-semibold tracking-wide text-foreground relative z-10">Login</span>
+                    <div className="p-1.5 rounded-full bg-foreground/5 text-foreground group-hover:bg-brand-teal group-hover:text-brand-ivory transition-colors duration-500 relative z-10">
+                        <LogIn size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                    </div>
+                </a>
+            </div>
+
             {/* Abstract Background Shapes */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 bg-background">
                 <div className="bg-shape-1 absolute top-20 left-[10%] w-[500px] h-[500px] rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[100px] bg-brand-teal/20 dark:bg-brand-teal/10 opacity-60"></div>
